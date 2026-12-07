@@ -125,10 +125,10 @@ export const reactionPage = `<!doctype html>
       if (document.hidden) return;
       alarm = setTimeout(
         () => {
-          frame = requestAnimationFrame(() => {
+          frame = window.shelfClock.paint((onset) => {
             if (document.hidden || phase !== "wait") return;
             panel("go", "Tap now!", "Green! Tap now.", true);
-            goAt = performance.now();
+            goAt = onset;
           });
         },
         early ? 2000 + Math.random() * 2800 : s.delay,
@@ -148,6 +148,7 @@ export const reactionPage = `<!doctype html>
       el("meta").style.color = d.seat === "blue" ? "#194c90" : "#994015";
       el("results").hidden = el("again").hidden = !d.results;
       pad.hidden = !!d.results;
+      if(!d.results)window.shelfResult?.(d.round,null);
       if (d.results?.falseStart) {
         cancel();
         const loser = d.results.falseStart;
@@ -158,7 +159,7 @@ export const reactionPage = `<!doctype html>
           false,
         );
         el("blue").textContent = "Blue · " + (loser === "blue" ? "Too early" : "Winner");
-        el("orange").textContent = "Orange · " + (loser === "orange" ? "Too early" : "Winner");
+        el("orange").textContent = "Orange · " + (loser === "orange" ? "Too early" : "Winner");window.shelfResult?.(d.round,el("msg").textContent);
       } else if (d.results) {
         cancel();
         const { blue, orange } = d.results;
@@ -175,6 +176,7 @@ export const reactionPage = `<!doctype html>
         el("blue").textContent = "Blue · " + blue + " ms";
         el("orange").textContent = "Orange · " + orange + " ms";
         if (first) shelfCue("finish");
+        window.shelfResult?.(d.round,el('msg').textContent,el('blue').textContent+' · '+el('orange').textContent);
       } else if (d.submitted || pending !== null) {
         cancel();
         panel(
@@ -223,7 +225,7 @@ export const reactionPage = `<!doctype html>
         if (write) writing = false;
       }
     }
-    function input() {
+    function input(event) {
       if (!s || pad.disabled) return;
       if (phase === "idle") {
         update("ready");
@@ -237,7 +239,7 @@ export const reactionPage = `<!doctype html>
         return;
       }
       if (phase === "go") {
-        pending = Math.max(0, Math.round(performance.now() - goAt));
+        pending = window.shelfClock.elapsed(goAt,event);
         panel("locked", "Time locked", "Saving your time…", false);
         update("stop");
       }
@@ -245,17 +247,17 @@ export const reactionPage = `<!doctype html>
     pad.onpointerdown = (e) => {
       if (e.isPrimary && e.button === 0) {
         e.preventDefault();
-        input();
+        input(e);
       }
     };
     pad.onkeydown = (e) => {
       if ([" ", "Enter"].includes(e.key)) {
         e.preventDefault();
-        if (!e.repeat) input();
+        if (!e.repeat) input(e);
       }
     };
     pad.onclick = (e) => {
-      if (e.detail === 0 && !e.pointerType) input();
+      if (e.detail === 0 && !e.pointerType) input(e);
     };
     el("again").onclick = () => update("again");
     document.addEventListener("visibilitychange", () => {

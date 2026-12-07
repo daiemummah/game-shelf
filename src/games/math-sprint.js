@@ -17,3 +17,19 @@ export function questionDeck() {
   }
   return deck;
 }
+
+export function answerOptions(answer, index) {
+  const values = new Set([answer]);
+  const offsets = [10, -10, 20, -20, 1, -1, 2, -2];
+  const swap = (array) => { for(let i=array.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[array[i],array[j]]=[array[j],array[i]];}return array; };
+  for(const offset of [...swap(offsets.slice(0,4)),...swap(offsets.slice(4))]){
+    if(answer+offset>=0)values.add(answer+offset);
+    if(values.size===4)break;
+  }
+  const equations=index%3===2;
+  return swap([...values]).map(value=>{
+    const delta=2+Math.floor(Math.random()*8);
+    const label=equations?(value>=delta && Math.random()<.5?(value-delta)+" + "+delta:(value+delta)+" − "+delta):String(value);
+    return {label,value};
+  });
+}

@@ -1,3 +1,4 @@
+import { experienceScript, experienceStyles } from "./experience.js";
 const styles = `[hidden] {
   display: none !important;
 }
@@ -533,6 +534,6 @@ const script = `(function () {
 export function finishPage(html) {
   return html.replace(
     /<\/style\s*>/i,
-    () => styles + "</style><script>" + script + "</script>",
+    () => styles + experienceStyles + "</style><script>" + script + "\n" + experienceScript + "</script>",
   );
 }

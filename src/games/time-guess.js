@@ -102,7 +102,7 @@ export const timerPage = `<!doctype html>
     const $ = (id) => document.getElementById(id),
       room = location.hash.slice(1),
       key = localStorage.getItem("player"),
-      clock = () => performance.timeOrigin + performance.now();
+      clock = () => window.shelfClock.now();
     let state,
       local = {},
       busy = false,
@@ -126,7 +126,7 @@ export const timerPage = `<!doctype html>
       $("stop").hidden = ended || locked || !running;
       $("again").hidden = !ended;
       $("cards").replaceChildren();
-      if (!ended) {
+      if (!ended) {window.shelfResult?.(d.round,null);
         $("msg").textContent = d.submitted
           ? "Time locked in. Waiting for your friend."
           : locked
@@ -141,6 +141,7 @@ export const timerPage = `<!doctype html>
         errors[0] === errors[1]
           ? "Tie — equally close!"
           : (errors[0] < errors[1] ? "Blue" : "Orange") + " wins!";
+      window.shelfResult?.(d.round,$("msg").textContent,"Blue: "+d.results.blue+" ms · Orange: "+d.results.orange+" ms");
       for (const seat of ["blue", "orange"]) {
         const ms = d.results[seat],
           diff = ms - d.target,
@@ -202,9 +203,9 @@ export const timerPage = `<!doctype html>
       save();
       paint();
     };
-    $("stop").onclick = () => {
+    $("stop").onclick = (event) => {
       if (local.start == null || local.elapsed != null) return;
-      local.elapsed = Math.max(0, Math.round(clock() - local.start));
+      local.elapsed = window.shelfClock.elapsed(local.start,event);
       shelfCue("stop");
       save();
       paint();

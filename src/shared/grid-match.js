@@ -370,8 +370,8 @@ body[data-turn=Blue]{--accent:#2355a1;--wash:#eaf2ff}body[data-turn=Orange]{--ac
         });
       } else [...get("board").children].forEach((button, i) => {
         const square = data.board[i];
-        button.textContent = square === "-" ? (pendingInk?.cell === i ? pendingInk.mark : "") : square;
-        button.dataset.color = button.textContent === (data.blueO ? 'O':'X') ? 'blue':'orange';
+        button.dataset.mark = square === "-" ? (pendingInk?.cell === i ? pendingInk.mark : "") : square;
+        button.dataset.color = button.dataset.mark === (data.blueO ? 'O':'X') ? 'blue':'orange';
         button.setAttribute("aria-label", "Square " + (i + 1) + ", " +
           (square === "-" ? "empty" : square));
         button.disabled = !data.ready || Boolean(data.end) ||
@@ -392,6 +392,7 @@ body[data-turn=Blue]{--accent:#2355a1;--wash:#eaf2ff}body[data-turn=Orange]{--ac
       }
       get('strikes').style.setProperty('--win-color',data.end === (data.blueO ? 'O':'X') ? '#2059aa':'#aa440e');
       get("again").hidden = !data.end;
+      window.shelfResult?.(data.round, !data.end ? null : data.end==="draw" ? "Draw!" : discColor(data.end,data)+" wins!");
     if (data.peer && !data.end) connect(data).catch(() => {});
   }
   async function sync() {
@@ -444,11 +445,11 @@ body[data-turn=Blue]{--accent:#2355a1;--wash:#eaf2ff}body[data-turn=Orange]{--ac
     const ink = {board,cell,mark:state.turn};
     pendingInk = ink;
     button.dataset.color = ink.mark === (state.blueO?'O':'X') ? 'blue':'orange';
-    button.textContent = ink.mark;
+    button.dataset.mark = ink.mark;
     setTimeout(() => {
       if (pendingInk !== ink) return;
       pendingInk = null;
-      button.textContent = state.board[cell] === '-' ? '' : state.board[cell];
+      button.dataset.mark = state.board[cell] === '-' ? '' : state.board[cell];
       sync().catch(() => {});
     },1800);
   }

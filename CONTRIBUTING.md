@@ -15,3 +15,7 @@ When adding a game, update the shelf catalog, its route test, and the game list 
 ## Code, art, and sound
 
 Submit changes you wrote or have permission to contribute under the project's MIT license. For third-party code or assets, identify the source and license in your pull request, retain the required notices, and update [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Flag material with unclear permission before including it.
+
+## Timing competitive games
+
+Use the shared browser clock installed by `src/shared/experience.js`. Start visual challenges with `shelfClock.paint(onset => …)` when displaying a visible cue. Capture `shelfClock.elapsed(onset, inputEvent)` before making a network request. Persist each player’s elapsed interval for retries and compare those intervals only after both players finish. Keep network timeouts separate from competitive scoring and test with asymmetric delay. Browser rendering, device input latency and client-supplied times remain practical limits.

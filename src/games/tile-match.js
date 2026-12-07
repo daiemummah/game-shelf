@@ -265,7 +265,7 @@ export const memoryPage = `<!doctype html>
           : s.turn === s.you
             ? "Your turn. Flip " + (s.open.length ? "one more tile." : "two tiles.")
             : s.turn + " is choosing.";
-      el("again").hidden = !s.winner;
+      el("again").hidden = !s.winner;window.shelfResult?.(s.round,s.winner ? s.winner+" wins!" : null,s.winner ? "Eight matching pairs." : "");
       [...el("tiles").children].forEach((b, i) => {
         const pic = s.pictures[i],
           owner = s.owners[i];

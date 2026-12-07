@@ -52,6 +52,12 @@ test('two players can enter every game and carry a win across game switches', as
     ['tic-tac-toe', '/game'], ['connect-four', '/game'],
   ];
   for (const [name, path] of games) {
+    if(state.game){
+      const offer=await room('leave',blue,{revision:state.revision});
+      assert.equal(offer.game,state.game);
+      state=await room('accept',orange,{revision:offer.revision,ticket:offer.offer.ticket});
+      assert.equal(state.game,'');
+    }
     state = await room('select',blue,{game:'/'+name,revision:state.revision});
     assert.equal(state.game,'/'+name);
     assert.equal(state.gameBlue,0);
@@ -59,10 +65,33 @@ test('two players can enter every game and carry a win across game switches', as
     const first = await play(blue,'read');
     await play(orange,'read');
     if (name === 'rock-paper-scissors') {
-      const turn = {round:first.round,index:first.index,attempt:first.attempt};
+      let hand=first;
+      for(let i=0;i<3;i++){
+      const turn = {round:hand.round,index:hand.index,attempt:hand.attempt};
       await play(blue,'pick',{...turn,value:'Paper'});
       const result = await play(orange,'pick',{...turn,value:'Rock'});
-      assert.equal(result.last.who,'blue');
+      assert.equal(result.last.who,'blue');hand=result;assert.equal(result.ended,i===2);
+      }
+    }
+    if(name==='chess'){
+      const move=await play(first.side==='w'?blue:orange,'move',{round:first.round,version:first.n,move:'e2e4'});
+      const draw=await play(blue,'drawOffer',{round:move.round,version:move.n});
+      const done=await play(orange,'drawAccept',{round:draw.round,version:draw.n});
+      assert.equal(done.end,'agreement');assert.equal(done.history.at(-1).san,'e4');
+    }
+    if(name==='math-sprint'){
+      const other=await play(orange,'read');
+      assert.deepEqual(first.options,other.options);assert.equal(new Set(first.options).size,4);
+    }
+    if(name==='rock-paper-scissors'){
+      const request=await room('replay',blue,{revision:state.revision});
+      const unchanged=await room('accept',blue,{revision:request.revision,ticket:request.offer.ticket});
+      assert.ok(unchanged.offer);
+      state=await room('decline',orange,{revision:request.revision,ticket:request.offer.ticket});
+      assert.equal((await play(orange,'read')).ended,true);
+      const retry=await room('replay',orange,{revision:state.revision});
+      state=await room('accept',blue,{revision:retry.revision,ticket:retry.offer.ticket});
+      const next=await play(blue,'read');assert.equal(next.round,first.round+1);assert.equal(next.ended,false);
     }
     assert.equal((await room('read',orange)).blueWins,1);
   }

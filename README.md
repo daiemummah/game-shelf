@@ -16,8 +16,10 @@ Eight two-player games, one room link and a running scoreboard. [Play Game Shelf
 | [Tile Match](src/games/tile-match.js) | Find eight matching pairs. |
 | [Time Guess](src/games/time-guess.js) | Stop your hidden stopwatch closest to the target. |
 | [Reaction Race](src/games/reaction-race.js) | Tap fastest after green. A false start gives the opponent the point. |
-| [Rock Paper Scissors](src/games/rock-paper-scissors.js) | Lock in a hand. Both choices appear once both players pick. |
-| [Math Sprint](src/games/math-sprint.js) | Answer correctly and faster on your device. First to five wins the match. |
+| [Rock Paper Scissors](src/games/rock-paper-scissors.js) | Choose within three seconds. Win three throws to earn a room point. |
+| [Math Sprint](src/games/math-sprint.js) | Choose the correct number or equivalent expression faster on your device. First to five wins the match. |
+
+Both players vote on rematches, returning to the shelf, and resetting scores. Settings also controls sound and the light/dark theme. Chess supports resignation, draw offers, and move-by-move review after a game.
 
 ## Run locally
 

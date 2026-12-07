@@ -33,6 +33,15 @@ export default {
         },
       });
     }
+    // Shelf rematches are committed atomically by the room consent endpoint.
+    if(request.method==="POST" && ["/game","/duel-action","/time-action","/memory-action","/chess-action","/reaction-action"].includes(path)){
+      const input=await request.clone().json().catch(()=>null);
+      if(input?.action==="again" && typeof input.room==="string"){
+        const hasRooms=await env.DB.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name='shelf_rooms'").first();
+        if(hasRooms && await env.DB.prepare("SELECT 1 FROM shelf_rooms WHERE game LIKE ? OR seed=? LIMIT 1").bind("%|"+input.room,input.room.slice(2)).first())
+          return Response.json({error:"Request a rematch from your shared room."});
+      }
+    }
     if (url.pathname === "/duel-action" && request.method === "POST")
       return duelAction(env.DB, request);
     if (url.pathname === "/memory-action" && request.method === "POST") {
