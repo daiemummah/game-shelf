@@ -1,0 +1,13 @@
+{
+  "name": "game",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-05",
+  "workers_dev": true,
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "tic-tac-toe-db",
+      "database_id": "6ca58223-f81a-47fc-b22c-ea6f5ac32ec5"
+    }
+  ]
+}
