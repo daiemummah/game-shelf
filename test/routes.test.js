@@ -1,4 +1,5 @@
 import test from 'node:test';
+import { Script } from 'node:vm';
 import assert from 'node:assert/strict';
 import worker from '../src/worker.js';
 
@@ -18,6 +19,11 @@ for (const [path, name] of Object.entries(games)) {
     const response = await get(path);
     assert.equal(response.status, 200);
     assert.match(response.headers.get('content-type'), /text\/html/i);
-    assert.ok((await response.text()).toLowerCase().includes(name.toLowerCase()));
+    const html = await response.text();
+    assert.ok(html.toLowerCase().includes(name.toLowerCase()));
+    assert.ok(html.includes('gameShelfSound'), 'shared presentation is installed');
+    for (const [, script] of html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script\s*>/gi)) {
+      assert.doesNotThrow(() => new Script(script), 'browser script parses');
+    }
   });
 }
