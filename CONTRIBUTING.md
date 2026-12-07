@@ -11,3 +11,7 @@ Start a branch for each change and describe what players will experience in the 
 5. For timed games, test keyboard and touch input. For hidden-choice games, check what the waiting player sees before both submissions arrive.
 
 When adding a game, update the shelf catalog, its route test, and the game list in the README. Preserve existing room records and the bundled chess engine's license notices.
+
+## Code, art, and sound
+
+Submit changes you wrote or have permission to contribute under the project's MIT license. For third-party code or assets, identify the source and license in your pull request, retain the required notices, and update [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Flag material with unclear permission before including it.

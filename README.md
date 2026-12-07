@@ -10,14 +10,14 @@ Eight two-player games, one room link and a running scoreboard. [Play Game Shelf
 
 | Game | How to win |
 | --- | --- |
-| Tic-tac-toe | Make a line of three. |
-| Connect Four | Connect four discs horizontally, vertically or diagonally. |
-| Chess | Checkmate the opposing king. |
-| Tile Match | Find eight matching pairs. |
-| Time Guess | Stop your hidden stopwatch closest to the target. |
-| Reaction Race | Tap fastest after green. A false start gives the opponent the point. |
-| Rock Paper Scissors | Lock in a hand. Both choices appear once both players pick. |
-| Math Sprint | Answer correctly and faster on your device. First to five wins the match. |
+| [Tic-tac-toe](src/games/tic-tac-toe.js) | Make a line of three. |
+| [Connect Four](src/games/connect-four.js) | Connect four discs horizontally, vertically or diagonally. |
+| [Chess](src/games/chess.js) | Checkmate the opposing king. |
+| [Tile Match](src/games/tile-match.js) | Find eight matching pairs. |
+| [Time Guess](src/games/time-guess.js) | Stop your hidden stopwatch closest to the target. |
+| [Reaction Race](src/games/reaction-race.js) | Tap fastest after green. A false start gives the opponent the point. |
+| [Rock Paper Scissors](src/games/rock-paper-scissors.js) | Lock in a hand. Both choices appear once both players pick. |
+| [Math Sprint](src/games/math-sprint.js) | Answer correctly and faster on your device. First to five wins the match. |
 
 ## Run locally
 
@@ -32,7 +32,10 @@ Open the local address printed by Wrangler. Use two different browser profiles t
 
 ## Repository layout
 
-- **src/worker.js** contains the production Worker, game rules, shared-room API and browser screens. The initial import preserves the deployed single-file application, including chess engine attribution.
+- [src/games/](src/games/) holds a named module for each of the eight games. The game table above links directly to each module.
+- [src/shared/](src/shared/) contains the reusable grid, timer, and simultaneous-choice match code, along with the shared styles and sound.
+- [src/shelf/](src/shelf/) contains the game catalog, library screen, and shared-room storage.
+- [src/worker.js](src/worker.js) routes page requests and player actions. The bundled chess rules engine lives in [src/vendor/](src/vendor/).
 - **test/routes.test.js** checks the shelf and all eight game pages using Node's built-in test runner.
 - **wrangler.jsonc** identifies the deployed Worker and its D1 binding, `DB`. Player identities, scores and room contents live outside Git.
 
@@ -41,3 +44,7 @@ Open the local address printed by Wrangler. Use two different browser profiles t
 Make future changes in GitHub, test them, and merge them into `main`. Cloudflare Workers Builds can deploy the branch to the existing `game` Worker. Edits made directly in Cloudflare's editor need a matching Git commit to appear in the repository.
 
 See [Contributing](CONTRIBUTING.md) for the two-player test checklist.
+
+## License and credits
+
+Game Shelf’s original code and documentation use the [MIT License](LICENSE). The bundled chess.js engine uses the BSD 2-Clause license. Its original copyright notices and redistribution terms are in [Third-party notices](THIRD_PARTY_NOTICES.md).
