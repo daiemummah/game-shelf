@@ -41,3 +41,7 @@ Open the local address printed by Wrangler. Use two different browser profiles t
 Make future changes in GitHub, test them, and merge them into `main`. Cloudflare Workers Builds can deploy the branch to the existing `game` Worker. Edits made directly in Cloudflare's editor need a matching Git commit to appear in the repository.
 
 See [Contributing](CONTRIBUTING.md) for the two-player test checklist.
+
+## License and credits
+
+Game Shelf’s original code and documentation use the [MIT License](LICENSE). The bundled chess.js engine uses the BSD 2-Clause license. Its original copyright notices and redistribution terms are in [Third-party notices](THIRD_PARTY_NOTICES.md).
