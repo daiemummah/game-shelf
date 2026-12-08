@@ -1,6 +1,6 @@
 # Game Shelf
 
-Nineteen two-player games, one room link and a running scoreboard. [Play Game Shelf](https://game.shelfs.workers.dev/).
+Twenty two-player games, one room link and a running scoreboard. [Play Game Shelf](https://game.shelfs.workers.dev/).
 
 ## Play with a friend
 
@@ -18,6 +18,7 @@ Nineteen two-player games, one room link and a running scoreboard. [Play Game Sh
 | [Reaction Race](src/games/reaction-race.js) | Tap fastest after green. A false start gives the opponent the point. |
 | [Rock Paper Scissors](src/games/rock-paper-scissors.js) | Choose within three seconds. Win three throws to earn a room point. |
 | [Math Sprint](src/games/math-sprint.js) | Choose the correct number or equivalent expression faster on your device. First to five wins the match. |
+| [Angle Guesser](src/games/angle-guesser.js) | Estimate the marked angle. Closest guess earns one room point. Accuracy is 100% minus the percentage error, with a minimum of 0%. |
 | [Pinpoint](src/games/pinpoint.js) | Remember a target for two seconds. Place the closest pin three times to win. |
 | [Bridgewrights](src/games/bridgewrights.js) | Lay shared bridge tiles across the river to link your two docks. |
 | [Quoridor Sprint](src/games/quoridor-sprint.js) | Race to the opposite edge. Move your pawn or spend one of four walls to slow your friend. |

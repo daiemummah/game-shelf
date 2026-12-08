@@ -197,4 +197,5 @@ export const games = [
     players: "2 players",
     art: "ricochet-putt",
   },
+  {title:"Angle Guesser",url:"/angle-guesser",prefix:"e-",cells:0,icon:"∠",description:"Estimate the angle between two rays. The closest guess wins.",players:"2 players",art:"angle-guesser"},
 ];

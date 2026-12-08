@@ -1,3 +1,4 @@
+import { viewportStyles, viewportScript } from "./viewport.js";
 import { experienceScript, experienceStyles } from "./experience.js";
 const styles = `[hidden] {
   display: none !important;
@@ -473,21 +474,7 @@ const script = `(function () {
     });
   }
   document.addEventListener("DOMContentLoaded", () => {
-    if (embedded) {
-      const wrap = document.querySelector("main");
-      if (wrap) {
-        const fit = () =>
-          parent.postMessage(
-            {
-              shelfHeight: Math.ceil(wrap.getBoundingClientRect().bottom + 24),
-            },
-            location.origin,
-          );
-        new ResizeObserver(fit).observe(wrap);
-        fit();
-      }
-      return;
-    }
+    if (embedded) return;
     const head = document.querySelector("header");
     toggle = document.createElement("button");
     toggle.id = "soundSwitch";
@@ -514,16 +501,7 @@ const script = `(function () {
     else document.body.prepend(toggle);
     if (head) {
       document.body.classList.add("shelfHome");
-      window.addEventListener("message", (e) => {
-        const a = document.getElementById("arena");
-        if (
-          e.origin === location.origin &&
-          e.source === a.contentWindow &&
-          Number.isFinite(e.data?.shelfHeight)
-        )
-          a.style.height =
-            Math.max(320, Math.min(1600, e.data.shelfHeight)) + "px";
-      });
+
     }
     document.addEventListener("click", (e) => {
       if (e.target.closest(".card,#enter,#switchGame")) play("tap");
@@ -534,6 +512,6 @@ const script = `(function () {
 export function finishPage(html) {
   return html.replace(
     /<\/style\s*>/i,
-    () => styles + experienceStyles + "</style><script>" + script + "\n" + experienceScript + "</script>",
+    () => styles + experienceStyles + viewportStyles + "</style><script>" + script + "\n" + experienceScript + "\n" + viewportScript + "</script>",
   );
 }

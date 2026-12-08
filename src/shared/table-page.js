@@ -1,3 +1,4 @@
+import {angleClient} from "./angle-view.js";
 import {fieldStyles,fieldClient} from "./field-games.js";
 import { games } from "../shelf/catalog.js";
 const styles = `${fieldStyles}
@@ -91,10 +92,11 @@ function relay(){
  if(phase==='sending'&&!busy)button('Retry submission',()=>move('repeat',draft));
 }
 ${fieldClient}
-function draw(){box.replaceChildren();({f:pinGame,j:bridgeGame,q:pawnGame,l:lanternGame,a:golfGame,b:fleet,d:dots,u:code,g:dice,i:treasure,p:relay})[kind]();
+${angleClient}
+function draw(){box.replaceChildren();({e:angleGame,f:pinGame,j:bridgeGame,q:pawnGame,l:lanternGame,a:golfGame,b:fleet,d:dots,u:code,g:dice,i:treasure,p:relay})[kind]();
  const title=s.winner===null?'':s.winner==='draw'?'Draw!':names[s.winner]+' wins!';
  if(title)say(title);meta.textContent='Match '+s.round+' · You are '+names[s.p];document.getElementById('again').hidden=!title;
- window.shelfResult?.(s.round,title||null,kind==='p'&&title?'Correct tiles · Blue '+s.last[0]+' — '+s.last[1]+' Orange':'');}
+ window.shelfResult?.(s.round,title||null,kind==='e'&&title?angleResult():kind==='p'&&title?'Correct tiles · Blue '+s.last[0]+' — '+s.last[1]+' Orange':'');}
 async function sync(cmd={action:'read'}){
  if(busy)return;busy=true;
  try{const res=await fetch('/table-action',{method:'POST',body:JSON.stringify({key,room,...cmd})});const data=await res.json();

@@ -1,3 +1,4 @@
+import {angleGuesser} from "../games/angle-guesser.js";
 import { pinpoint } from "../games/pinpoint.js";
 import { bridges } from "../games/bridgewrights.js";
 import { quoridor } from "../games/quoridor-sprint.js";
@@ -10,6 +11,7 @@ import { dice } from "../games/roll-or-bank.js";
 import { treasure } from "../games/treasure-split.js";
 import { pattern } from "../games/pattern-relay.js";
 const rules = {
+  e: angleGuesser,
   f: pinpoint,
   j: bridges,
   q: quoridor,

@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import worker from '../src/worker.js';
 
 const games = {
+  '/angle-guesser':'Angle Guesser',
   '/pinpoint':'Pinpoint',
   '/bridgewrights':'Bridgewrights',
   '/quoridor-sprint':'Quoridor Sprint',
