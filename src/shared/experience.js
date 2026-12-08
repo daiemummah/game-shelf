@@ -66,7 +66,7 @@ export const experienceStyles = `
 .shelfDialog::backdrop{background:#15242691}.shelfDialog h2{margin:0 0 14px;font:700 36px/1.1 Georgia}.shelfDialog button,header>button{font:600 15px system-ui;min-height:42px;border:1px solid #a6b9aa;border-radius:12px;padding:8px 13px;cursor:pointer}.shelfDialog button{margin:4px}.outcome button:first-of-type{background:#205947;color:#fff}.outcome{border-top:6px solid #3a9271}#proposal{width:100%;padding:9px;border-radius:9px;background:#ffe9b7;color:#312409}#proposal button{margin-left:6px}
 html[data-theme=dark]{color-scheme:dark;background:#13211e}html[data-theme=dark] body,html[data-theme=dark] body.shelfHome{background:#13211e;color:#edf3ed}
 html[data-theme=dark] :is(.room,.card,.panel,.shelfDialog,main>section){background:#22352e;color:#edf3ed;border-color:#426051}
-html[data-theme=dark] :is(.shelfHome .details small,#meta,#side,#status){color:#c8e4dc!important}html[data-theme=dark] #status{background:#23382f}
+html[data-theme=dark] :is(.shelfHome .details small,#meta,#side,#status){color:#c8e4dc!important}html[data-theme=dark] #calc{background:#22352e;border-color:#668478}html[data-theme=dark] #question{color:#f6f5e9}html[data-theme=dark] #status{background:#23382f}
 html[data-theme=dark] :is(input,select,.shelfDialog button,header>button){background:#263e36;color:#f7f9ef;border-color:#668478}
 html[data-theme=dark] body[data-phase=go],html[data-theme=dark] body[data-phase=go] #pad{background:#127342}
 body.three #board button{position:relative}body.three #board button[data-mark=O]::before{content:"";position:absolute;inset:21%;border:clamp(4px,.8vw,8px) solid currentColor;border-radius:50%}

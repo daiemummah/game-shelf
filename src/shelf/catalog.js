@@ -76,4 +76,70 @@ export const games = [
     cells: 0,
     art: "math",
   },
+  {
+    title: "Mini Battleship",
+    url: "/mini-battleship",
+    prefix: "b-",
+    cells: 0,
+    icon: "⚓",
+    description:
+      "Hide three ships on a 6×6 sea. Take turns firing and sink the opposing fleet.",
+    players: "2 players",
+    art: "mini-battleship",
+  },
+  {
+    title: "Dots and Boxes",
+    url: "/dots-and-boxes",
+    prefix: "d-",
+    cells: 0,
+    icon: "⊞",
+    description:
+      "Connect two dots. Close a box to claim it and take another turn.",
+    players: "2 players",
+    art: "dots-and-boxes",
+  },
+  {
+    title: "Codebreaker Duel",
+    url: "/codebreaker-duel",
+    prefix: "u-",
+    cells: 0,
+    icon: "◆",
+    description:
+      "Crack a four-symbol code with clues for exact and misplaced symbols.",
+    players: "2 players",
+    art: "codebreaker-duel",
+  },
+  {
+    title: "Roll or Bank",
+    url: "/roll-or-bank",
+    prefix: "g-",
+    cells: 0,
+    icon: "⚄",
+    description:
+      "Roll to build your total or bank it. A one busts the turn. Highest score after five turns each wins.",
+    players: "2 players",
+    art: "roll-or-bank",
+  },
+  {
+    title: "Treasure Split",
+    url: "/treasure-split",
+    prefix: "i-",
+    cells: 0,
+    icon: "◈",
+    description:
+      "Hide ten coins across three islands. Win more islands than your friend.",
+    players: "2 players",
+    art: "treasure-split",
+  },
+  {
+    title: "Pattern Relay",
+    url: "/pattern-relay",
+    prefix: "p-",
+    cells: 0,
+    icon: "▦",
+    description:
+      "Watch a growing sequence and repeat it. The longer correct sequence wins.",
+    players: "2 players",
+    art: "pattern-relay",
+  },
 ];

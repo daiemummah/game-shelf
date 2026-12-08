@@ -4,6 +4,12 @@ import assert from 'node:assert/strict';
 import worker from '../src/worker.js';
 
 const games = {
+  '/mini-battleship':'Mini Battleship',
+  '/dots-and-boxes':'Dots and Boxes',
+  '/codebreaker-duel':'Codebreaker Duel',
+  '/roll-or-bank':'Roll or Bank',
+  '/treasure-split':'Treasure Split',
+  '/pattern-relay':'Pattern Relay',
   '/tic-tac-toe': 'Tic-tac-toe', '/connect-four': 'Connect Four',
   '/chess': 'Chess', '/tile-match': 'Tile Match', '/time-guess': 'Time Guess',
   '/reaction-race': 'Reaction Race', '/rock-paper-scissors': 'Rock Paper Scissors', '/math-sprint': 'Math Sprint'

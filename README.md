@@ -1,6 +1,6 @@
 # Game Shelf
 
-Eight two-player games, one room link and a running scoreboard. [Play Game Shelf](https://game.shelfs.workers.dev/).
+Fourteen two-player games, one room link and a running scoreboard. [Play Game Shelf](https://game.shelfs.workers.dev/).
 
 ## Play with a friend
 
@@ -18,8 +18,14 @@ Eight two-player games, one room link and a running scoreboard. [Play Game Shelf
 | [Reaction Race](src/games/reaction-race.js) | Tap fastest after green. A false start gives the opponent the point. |
 | [Rock Paper Scissors](src/games/rock-paper-scissors.js) | Choose within three seconds. Win three throws to earn a room point. |
 | [Math Sprint](src/games/math-sprint.js) | Choose the correct number or equivalent expression faster on your device. First to five wins the match. |
+| [Mini Battleship](src/games/mini-battleship.js) | Hide three ships on a 6×6 sea. Take turns firing and sink the opposing fleet. |
+| [Dots and Boxes](src/games/dots-and-boxes.js) | Connect two dots. Close a box to claim it and take another turn. |
+| [Codebreaker Duel](src/games/codebreaker-duel.js) | Crack a four-symbol code with clues for exact and misplaced symbols. |
+| [Roll or Bank](src/games/roll-or-bank.js) | Roll to build your total or bank it. A one busts the turn. Highest score after five turns each wins. |
+| [Treasure Split](src/games/treasure-split.js) | Hide ten coins across three islands. Win more islands than your friend. |
+| [Pattern Relay](src/games/pattern-relay.js) | Watch a growing sequence and repeat it. The longer correct sequence wins. |
 
-Both players vote on rematches, returning to the shelf, and resetting scores. Settings also controls sound and the light/dark theme. Chess supports resignation, draw offers, and move-by-move review after a game.
+Choose a game to invite your friend. Accepting starts the match on both screens. Each player can return to the shelf independently after a match. Ending an unfinished match, starting a rematch, and resetting scores require agreement. Settings also controls sound and the light/dark theme. Chess supports resignation, draw offers, and move-by-move review after a game.
 
 ## Run locally
 

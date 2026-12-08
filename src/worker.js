@@ -1,3 +1,6 @@
+import {tableAction} from './shared/table-match.js';
+import {tablePage} from './shared/table-page.js';
+import {games} from './shelf/catalog.js';
 import { hub } from "./shelf/library.js";
 import { shelfRequest } from "./shelf/rooms.js";
 import { chessPage, chessAction } from "./games/chess.js";
@@ -9,6 +12,7 @@ import { duelPage, duelAction } from "./shared/duel.js";
 import { gamePage, gridAction } from "./shared/grid-match.js";
 import { finishPage } from "./shared/presentation.js";
 const pages = new Map([
+  ...games.filter(g=>g.icon).map(g=>[g.url,tablePage]),
   ["/", () => hub],
   ["/tic-tac-toe", () => gamePage(false)],
   ["/connect-four", () => gamePage(true)],
@@ -33,6 +37,7 @@ export default {
         },
       });
     }
+    if(path==='/table-action' && request.method==='POST')return tableAction(env.DB,request);
     // Shelf rematches are committed atomically by the room consent endpoint.
     if(request.method==="POST" && ["/game","/duel-action","/time-action","/memory-action","/chess-action","/reaction-action"].includes(path)){
       const input=await request.clone().json().catch(()=>null);

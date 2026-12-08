@@ -55,10 +55,12 @@ test('two players can enter every game and carry a win across game switches', as
     if(state.game){
       const offer=await room('leave',blue,{revision:state.revision});
       assert.equal(offer.game,state.game);
-      state=await room('accept',orange,{revision:offer.revision,ticket:offer.offer.ticket});
-      assert.equal(state.game,'');
+      if(offer.offer)state=await room('accept',orange,{revision:offer.revision,ticket:offer.offer.ticket});else state=offer;
+      assert.equal((await room('read',blue)).home,true);
     }
     state = await room('select',blue,{game:'/'+name,revision:state.revision});
+    assert.equal(state.offer.kind,'invite:/'+name);
+    state=await room('accept',orange,{revision:state.revision,ticket:state.offer.ticket});
     assert.equal(state.game,'/'+name);
     assert.equal(state.gameBlue,0);
     const play = (key, action, extra={}) => post(path, {key, action, room:state.match,session:key,...extra});
