@@ -142,4 +142,59 @@ export const games = [
     players: "2 players",
     art: "pattern-relay",
   },
+  {
+    title: "Pinpoint",
+    url: "/pinpoint",
+    prefix: "f-",
+    cells: 0,
+    icon: "◎",
+    description:
+      "Remember a target for two seconds. Place the closest pin three times to win.",
+    players: "2 players",
+    art: "pinpoint",
+  },
+  {
+    title: "Bridgewrights",
+    url: "/bridgewrights",
+    prefix: "j-",
+    cells: 0,
+    icon: "╬",
+    description:
+      "Lay shared bridge tiles across the river to link your two docks.",
+    players: "2 players",
+    art: "bridgewrights",
+  },
+  {
+    title: "Quoridor Sprint",
+    url: "/quoridor-sprint",
+    prefix: "q-",
+    cells: 0,
+    icon: "♟",
+    description:
+      "Race to the opposite edge. Move your pawn or spend one of four walls to slow your friend.",
+    players: "2 players",
+    art: "quoridor-sprint",
+  },
+  {
+    title: "Last Lantern",
+    url: "/last-lantern",
+    prefix: "l-",
+    cells: 0,
+    icon: "✦",
+    description:
+      "Take one or more lights from a single row. Leave the last lantern for your friend.",
+    players: "2 players",
+    art: "last-lantern",
+  },
+  {
+    title: "Ricochet Putt",
+    url: "/ricochet-putt",
+    prefix: "a-",
+    cells: 0,
+    icon: "⚑",
+    description:
+      "Aim and bank shots around three miniature greens. Fewest total strokes wins.",
+    players: "2 players",
+    art: "ricochet-putt",
+  },
 ];

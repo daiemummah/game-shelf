@@ -80,7 +80,13 @@ function show(data){
 }
 async function act(action,game=''){
   if(busy)return;busy=true;
-  try {if(action==='create' && !id)id=crypto.randomUUID(); show(await api(action,game));}
+  try {
+    if(action==='create' && !id)id=crypto.randomUUID();
+    const previous=state;
+    show(await api(action,game));
+    // Browsing independently can advance the room revision while a player picks a card.
+    if(action==='select' && previous?.revision!==state.revision && previous?.match===state.match && !state.offer && (state.home||!state.game))show(await api(action,game));
+  }
   catch(e){el('roomStatus').textContent=e.message;}finally{busy=false;}
 }
 el('enter').textContent=id?'Join room':'Create room';el('enter').onclick=()=>act(location.hash.startsWith('#s-')?'join':'create');

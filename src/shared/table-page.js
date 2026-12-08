@@ -1,5 +1,6 @@
+import {fieldStyles,fieldClient} from "./field-games.js";
 import { games } from "../shelf/catalog.js";
-const styles = `
+const styles = `${fieldStyles}
 *{box-sizing:border-box}body{margin:0;background:#f9f5eb;color:#233e36;font:16px/1.5 system-ui,sans-serif}main{width:min(100%,630px);margin:auto;padding:18px}h1{margin:4px 0;font:700 clamp(32px,7vw,52px)/1.12 Georgia}h2{font:700 21px Georgia}#meta{font-weight:bold}#message{font-weight:650;min-height:1.5em}#area{padding:15px;border-radius:16px;background:#fffdf7;border:1px solid #9ab4a5}button{font:inherit;color:inherit;cursor:pointer;border:1px solid #8ba498;border-radius:10px;background:transparent;min-height:40px;padding:7px 12px;margin:3px}button:disabled{cursor:default}.primary{background:#205747;color:white}.ocean,.dots,.pads{display:grid;gap:3px;max-width:360px;margin:12px auto}.ocean{grid-template-columns:repeat(6,1fr)}.ocean button,.pads button{margin:0;padding:0;aspect-ratio:1;min-height:0}.ocean button{background:#dfedf0;color:#183e4d;border-radius:5px}.ocean .ship{background:#657f94;color:white}.ocean .hit{background:#a94028;color:white}.ocean .miss{background:#bad1d6}.dots{grid-template-columns:12px 1fr 12px 1fr 12px 1fr 12px;grid-template-rows:12px 1fr 12px 1fr 12px 1fr 12px;aspect-ratio:1;gap:0;padding:6px}.dot{border-radius:50%;background:currentColor}.edge{position:relative;margin:0;padding:0;min-height:0;border:0;border-radius:4px;background:#9bada54d}.edge:after{content:'';position:absolute;inset:-6px}.box{display:grid;place-items:center;margin:5px;border-radius:5px}.blue{background:#275c9d!important;color:white}.orange{background:#a34d18!important;color:white}.pads{grid-template-columns:1fr 1fr;max-width:270px}.pads button{background:#53676b;color:white;font-size:30px}.pads button.lit{background:#ffd063;color:#202b29;outline:4px solid #b77521;transform:scale(.94)}.symbols{font-size:24px}.bid{display:flex;align-items:center;gap:8px;margin:8px 0}.bid strong{min-width:8em}.roll{font:700 48px Georgia}.history{padding-left:1.5em}html[data-theme=dark] #area{background:#243a32;color:#f5f5e9}button:focus-visible{outline:3px solid #db9939}
 `;
 const client = String.raw`
@@ -10,7 +11,7 @@ const node=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefi
 function button(label,fn,parent=box,cls='',disabled=false){const b=node('button',label,cls);b.type='button';b.onclick=fn;b.disabled=disabled;parent.append(b);return b;}
 function grid(cls){const e=node('div',undefined,cls);box.append(e);return e;}
 function reset(){draft=[];ships=[];vertical=false;bids=[0,0,0];phase='watch';anim++;}
-function move(action,value){if(!busy)sync({action,value,round:s.round,sequence:s.sequenceNumber});}
+let queued=null;function move(action,value){const cmd={action,value,round:s.round,sequence:s.sequenceNumber};if(busy){queued??=cmd;}else sync(cmd);}
 const say=t=>{msg.textContent=t;};
 const turn=()=>say(s.turn===s.p?'Your turn.':names[s.turn]+' is playing.');
 function sea(label,used,shots,click){
@@ -89,7 +90,8 @@ function relay(){
  }else say(phase==='show'?'Watch the tiles.':phase==='sending'?'Submitting…':'Repeat the pattern · '+draft.length+' of '+s.sequence.length);
  if(phase==='sending'&&!busy)button('Retry submission',()=>move('repeat',draft));
 }
-function draw(){box.replaceChildren();({b:fleet,d:dots,u:code,g:dice,i:treasure,p:relay})[kind]();
+${fieldClient}
+function draw(){box.replaceChildren();({f:pinGame,j:bridgeGame,q:pawnGame,l:lanternGame,a:golfGame,b:fleet,d:dots,u:code,g:dice,i:treasure,p:relay})[kind]();
  const title=s.winner===null?'':s.winner==='draw'?'Draw!':names[s.winner]+' wins!';
  if(title)say(title);meta.textContent='Match '+s.round+' · You are '+names[s.p];document.getElementById('again').hidden=!title;
  window.shelfResult?.(s.round,title||null,kind==='p'&&title?'Correct tiles · Blue '+s.last[0]+' — '+s.last[1]+' Orange':'');}
@@ -101,7 +103,7 @@ async function sync(cmd={action:'read'}){
  if(signature!==last){const stageChange=previousRound!==data.round||kind==='p'&&data.sequence.length!==s?.sequence?.length;
  if(stageChange)reset();else if(kind==='u'&&s?.sequenceNumber!==data.sequenceNumber)draft=[];
  previousRound=data.round;s=data;last=signature;draw();}
- }catch{say('Connection interrupted. Reconnecting…');}finally{busy=false;if(phase==='sending'&&s&&!s.locked&&s.winner===null)draw();}
+ }catch{say('Connection interrupted. Reconnecting…');}finally{busy=false;if(queued){const cmd=queued;queued=null;sync(cmd);}if(phase==='sending'&&s&&!s.locked&&s.winner===null)draw();}
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&phase==='show'){anim++;phase='watch';draw();}});
 async function poll(){if(!document.hidden)await sync();setTimeout(poll,750);}

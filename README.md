@@ -1,6 +1,6 @@
 # Game Shelf
 
-Fourteen two-player games, one room link and a running scoreboard. [Play Game Shelf](https://game.shelfs.workers.dev/).
+Nineteen two-player games, one room link and a running scoreboard. [Play Game Shelf](https://game.shelfs.workers.dev/).
 
 ## Play with a friend
 
@@ -18,6 +18,11 @@ Fourteen two-player games, one room link and a running scoreboard. [Play Game Sh
 | [Reaction Race](src/games/reaction-race.js) | Tap fastest after green. A false start gives the opponent the point. |
 | [Rock Paper Scissors](src/games/rock-paper-scissors.js) | Choose within three seconds. Win three throws to earn a room point. |
 | [Math Sprint](src/games/math-sprint.js) | Choose the correct number or equivalent expression faster on your device. First to five wins the match. |
+| [Pinpoint](src/games/pinpoint.js) | Remember a target for two seconds. Place the closest pin three times to win. |
+| [Bridgewrights](src/games/bridgewrights.js) | Lay shared bridge tiles across the river to link your two docks. |
+| [Quoridor Sprint](src/games/quoridor-sprint.js) | Race to the opposite edge. Move your pawn or spend one of four walls to slow your friend. |
+| [Last Lantern](src/games/last-lantern.js) | Take one or more lights from a single row. Leave the last lantern for your friend. |
+| [Ricochet Putt](src/games/ricochet-putt.js) | Aim and bank shots around three miniature greens. Fewest total strokes wins. |
 | [Mini Battleship](src/games/mini-battleship.js) | Hide three ships on a 6×6 sea. Take turns firing and sink the opposing fleet. |
 | [Dots and Boxes](src/games/dots-and-boxes.js) | Connect two dots. Close a box to claim it and take another turn. |
 | [Codebreaker Duel](src/games/codebreaker-duel.js) | Crack a four-symbol code with clues for exact and misplaced symbols. |

@@ -1,3 +1,8 @@
+import { pinpoint } from "../games/pinpoint.js";
+import { bridges } from "../games/bridgewrights.js";
+import { quoridor } from "../games/quoridor-sprint.js";
+import { lantern } from "../games/last-lantern.js";
+import { putt } from "../games/ricochet-putt.js";
 import { battleship } from "../games/mini-battleship.js";
 import { boxes } from "../games/dots-and-boxes.js";
 import { codebreaker } from "../games/codebreaker-duel.js";
@@ -5,6 +10,11 @@ import { dice } from "../games/roll-or-bank.js";
 import { treasure } from "../games/treasure-split.js";
 import { pattern } from "../games/pattern-relay.js";
 const rules = {
+  f: pinpoint,
+  j: bridges,
+  q: quoridor,
+  l: lantern,
+  a: putt,
   b: battleship,
   d: boxes,
   u: codebreaker,
@@ -16,7 +26,7 @@ export async function tableAction(db, request) {
   const { room, key, action, value, round, sequence } = await request.json();
   const rule =
     typeof room === "string" &&
-    /^[bdugip]-[a-f0-9-]{36}$/.test(room) &&
+    /^[a-z]-[a-f0-9-]{36}$/.test(room) &&
     rules[room[0]];
   if (!rule) return Response.json({ error: "Open this game from your room." });
   for (let retry = 0; retry < 6; retry++) {

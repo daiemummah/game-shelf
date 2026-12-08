@@ -4,6 +4,11 @@ import assert from 'node:assert/strict';
 import worker from '../src/worker.js';
 
 const games = {
+  '/pinpoint':'Pinpoint',
+  '/bridgewrights':'Bridgewrights',
+  '/quoridor-sprint':'Quoridor Sprint',
+  '/last-lantern':'Last Lantern',
+  '/ricochet-putt':'Ricochet Putt',
   '/mini-battleship':'Mini Battleship',
   '/dots-and-boxes':'Dots and Boxes',
   '/codebreaker-duel':'Codebreaker Duel',
